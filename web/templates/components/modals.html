@@ -1,0 +1,58 @@
+{{define "modals"}}
+<!-- Create/Edit Modal -->
+<div id="editor-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header" id="modal-title">Create Key</div>
+        <div class="form-group">
+            <label>Key</label>
+            <input type="text" id="edit-key-name">
+        </div>
+        <div class="form-group">
+            <label>Value (JSON)</label>
+            <textarea id="edit-key-value"></textarea>
+        </div>
+        <div class="form-group">
+            <label>Expiration (Seconds, 0 = never)</label>
+            <input type="number" id="edit-key-ttl" value="0">
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-primary">Save</button>
+        </div>
+    </div>
+</div>
+
+<!-- View Modal -->
+<div id="view-modal" class="modal hidden">
+    <div class="modal-content">
+        <div class="modal-header">Key Details</div>
+        <div class="form-group">
+            <label>Key</label>
+            <input type="text" id="view-key-name" readonly>
+        </div>
+        <div class="form-group">
+            <label>Value</label>
+            <textarea id="view-key-value" readonly></textarea>
+        </div>
+        <div class="form-group">
+            <label>Metadata</label>
+            <div id="view-key-meta" style="font-size: 12px; color: #8b949e;"></div>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div id="confirm-modal" class="modal hidden">
+    <div class="modal-content" style="width: 400px;">
+        <div class="modal-header" id="confirm-title">Confirm Action</div>
+        <div id="confirm-message">Are you sure?</div>
+        <div class="modal-actions">
+            <button class="btn btn-secondary" onclick="app.closeConfirmModal()">Cancel</button>
+            <button class="btn btn-danger" id="confirm-btn-yes">Yes</button>
+        </div>
+    </div>
+</div>
+{{end}}

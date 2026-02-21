@@ -1,0 +1,21 @@
+{{define "content"}}
+<!-- Login Screen -->
+<div id="login-screen">
+    <div class="login-box">
+        <h1>Memcached Manager</h1>
+        <input type="text" id="server-url" placeholder="localhost:11211">
+        <button class="btn btn-primary">Connect</button>
+        <div class="error-container">
+            <p id="login-error" class="error-msg"></p>
+        </div>
+    </div>
+</div>
+
+<!-- Dashboard (Hidden by default) -->
+<div id="dashboard" class="hidden">
+    {{template "sidebar" .}}
+    {{template "key_list" .}}
+</div>
+
+{{template "modals" .}}
+{{end}}
